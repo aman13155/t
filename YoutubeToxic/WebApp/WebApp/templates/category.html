@@ -1,59 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Website Dataset Display</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
-    <style>
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-    <h1>Website Dataset Display</h1>
-    <table>
-        <thead>
-            <tr>
-                <!-- ... (same headers as before) ... -->
-            </tr>
-        </thead>
-        <tbody id="dataRows">
-        </tbody>
-    </table>
-
-    <script>
-        window.onload = function() {
-            fetch('phishing.csv')
-            .then(response => response.text())
-            .then(csvData => {
-                const data = Papa.parse(csvData, { header: true }).data;
-                const dataRowsContainer = document.getElementById('dataRows');
-                
-                // Loop through the data and create table rows
-                data.forEach(row => {
-                    const newRow = document.createElement('tr');
-                    for (const key in row) {
-                        if (row.hasOwnProperty(key)) {
-                            const newCell = document.createElement('td');
-                            newCell.textContent = row[key];
-                            newRow.appendChild(newCell);
-                        }
-                    }
-                    dataRowsContainer.appendChild(newRow);
-                });
-            })
-            .catch(error => {
-                console.error('Error fetching or parsing CSV:', error);
-            });
-        };
-    </script>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Analysis tools — Signal{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <div class="wrap">
+        <header class="page-intro"><div class="eyebrow">Analysis tools</div><h1>Choose your <span class="accent">signal.</span></h1><p>Explore comment sentiment and toxicity from a video or your own dataset.</p></header>
+        <div class="tool-grid">
+            <a class="tool-card" href="{{ url_for('contact') }}"><span class="tool-icon">01</span><h3>YouTube video analysis</h3><p>Fetch and score available public comments.</p><span class="text-link">Open video analysis ↗</span></a>
+            <a class="tool-card" href="{{ url_for('upload') }}"><span class="tool-icon">02</span><h3>Sentiment from CSV</h3><p>Label comments as positive, negative, or neutral.</p><span class="text-link">Open sentiment ↗</span></a>
+            <a class="tool-card" href="{{ url_for('upload1') }}"><span class="tool-icon">03</span><h3>Toxicity from CSV</h3><p>Review comments with elevated model scores.</p><span class="text-link">Open toxicity data ↗</span></a>
+        </div>
+    </div>
+</section>
+{% endblock %}
